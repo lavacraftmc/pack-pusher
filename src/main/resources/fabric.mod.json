@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "pack-pusher",
+  "version": "${version}",
+  "name": "pack-pusher",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/pack-pusher/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.agentdid127.packPusher.client.PackPusherDataGenerator"
+    ],
+    "main": [
+      "com.agentdid127.packPusher.PackPusher"
+    ]
+  },
+  "mixins": [
+    "pack-pusher.mixins.json",
+    {
+      "config": "pack-pusher.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
