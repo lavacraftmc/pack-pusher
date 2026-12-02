@@ -2,6 +2,7 @@ package com.agentdid127.packPusher.http;
 
 import java.io.IOException;
 
+import com.agentdid127.packPusher.ModConfig;
 import com.google.gson.annotations.SerializedName;
 
 /**
@@ -52,9 +53,11 @@ public class GithubReleaseApi {
         }
     } // Asset
 
-    private static final String ENDPOINT =
-            "https://api.github.com/repos/lavacraftmc/lavacraft4-resource-pack/releases";
-
+    private static String ENDPOINT() {
+        return "https://api.github.com/repos/"
+                + ModConfig.INSTANCE.GithubRepo + "/"
+                + ModConfig.INSTANCE.GithubUser + "/releases";
+    }
 
     /**
      * Returns a found Manifest, or an empty optional.
@@ -62,7 +65,7 @@ public class GithubReleaseApi {
      */
     public static Release[] gatherReleases() {
         try {
-            String json = ApiUtil.fetch(ENDPOINT);
+            String json = ApiUtil.fetch(ENDPOINT());
             Release[] result = ApiUtil.GSON.fromJson(json, Release[].class);
             return result;
         } catch (IllegalArgumentException | IOException | InterruptedException e) {
