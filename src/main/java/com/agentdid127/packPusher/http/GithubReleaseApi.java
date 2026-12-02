@@ -3,6 +3,7 @@ package com.agentdid127.packPusher.http;
 import java.io.IOException;
 
 import com.agentdid127.packPusher.ModConfig;
+import com.agentdid127.packPusher.PackPusher;
 import com.google.gson.annotations.SerializedName;
 
 /**
@@ -55,8 +56,8 @@ public class GithubReleaseApi {
 
     private static String ENDPOINT() {
         return "https://api.github.com/repos/"
-                + ModConfig.INSTANCE.GithubRepo + "/"
-                + ModConfig.INSTANCE.GithubUser + "/releases";
+                + ModConfig.INSTANCE.GithubUser + "/"
+                + ModConfig.INSTANCE.GithubRepo + "/releases";
     }
 
     /**
